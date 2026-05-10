@@ -1,0 +1,33 @@
+# Ambiente virtual
+.venv/
+venv/
+env/
+
+# Cache do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Variáveis de ambiente / segredos
+.env
+.env.local
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Pytest e coverage (pra quando chegar lá no roadmap)
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ChromeDriver baixado manualmente (caso esqueça e baixe na pasta)
+chromedriver.exe
+chromedriver
