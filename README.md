@@ -106,7 +106,7 @@ selenium-lab/
 Clone o repositório e acesse a pasta do projeto desejado:
 
 ```bash
-git clone https://github.com/<seu-usuario>/selenium-lab.git
+git clone https://github.com/AugustoEng/selenium-lab.git
 cd selenium-lab/01-coletor-vagas
 ```
 
