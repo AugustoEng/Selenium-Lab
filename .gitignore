@@ -33,5 +33,5 @@ chromedriver.exe
 chromedriver
 
 # Artefaos
-.csv
-.txt
+*.csv
+*.txt
