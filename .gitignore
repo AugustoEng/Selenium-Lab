@@ -31,3 +31,7 @@ htmlcov/
 # ChromeDriver baixado manualmente (caso esqueça e baixe na pasta)
 chromedriver.exe
 chromedriver
+
+# Artefaos
+.csv
+.txt
