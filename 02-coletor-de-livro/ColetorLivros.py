@@ -66,7 +66,7 @@ with open("livros.csv", "w", encoding="utf-8", newline="") as arquivo:
         escritor.writerow([livro.nome, livro.preco, livro.dispo, livro.ava, livro.link])
 
         n += 1
-        print(f"{n} \ {len(links)}")
+        print(f"{n} / {len(links)}")
         
 
 print(f"\n{len(livros)} livros salvos em livros.csv")
