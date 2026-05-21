@@ -1,6 +1,6 @@
 <div align="center">
 
-# 03 · Coletor de Livros — Books to Scrape
+# 02 · Coletor de Livros — Books to Scrape
 
 **Raspagem paginada de catálogo completo com logging, retry e exportação para CSV**
 
@@ -72,7 +72,7 @@ Diferente do projeto de manchetes (que usava um site real e volátil), aqui o al
 ## Estrutura do Código
 
 ```
-03-coletor-livros/
+02-coletor-livros/
 ├── README.md
 ├── ColetorLivros.py
 ├── requirements.txt
@@ -97,7 +97,7 @@ O arquivo `ColetorLivros.py` é organizado em camadas bem separadas:
 A partir da raiz do `selenium-lab`:
 
 ```bash
-cd 03-coletor-livros
+cd 02-coletor-livros
 
 python -m venv .venv
 .\.venv\Scripts\activate            # Windows

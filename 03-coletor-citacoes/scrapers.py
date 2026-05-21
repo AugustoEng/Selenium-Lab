@@ -1,64 +1,68 @@
 from selenium.webdriver.common.by import By
-from collections import Counter
+from selenium.common.exceptions import (
+    NoSuchElementException,
+    StaleElementReferenceException, 
+)
 import time
+import logging
+import csv
 
-class Citacao:
+log = logging.getLogger(__name__)
+
+class Quote:
     def __init__(self, elemento):
-        self.texto = elemento.find_element  (By.CSS_SELECTOR, "span.text")      .text
-        self.autor = elemento.find_element  (By.CSS_SELECTOR, "small.author")   .text
-        self.link = elemento.find_element   (By.CSS_SELECTOR, "a")              .get_attribute("href")
+        self.texto  = elemento.find_element(By.CSS_SELECTOR, "span.text").text
+        self.autor  = elemento.find_element(By.CSS_SELECTOR, "small.author").text
+        self.about  = elemento.find_element(By.CSS_SELECTOR, "span a").get_attribute("href")
+        tags = elemento.find_elements(By.CSS_SELECTOR, "div.tags a.tag")
+        self.tags = ", ".join([t.text for t in tags])
 
-        TagsSoltas = elemento.find_elements(By.CSS_SELECTOR, "a.tag")
-        self.tags = [tag.text for tag in TagsSoltas]
+def ColetarQuotes(navegador):
+    log.info("=" * 50)
+    log.info("Coletando Quotes")
+    log.info("=" * 50)
     
-    def print(self):
-        print(f"{self.autor}")
-        print(f"{self.texto}")
-        print(f"{self.link}")
-        for tag in self.tags:
-            print(f"'{tag}'", end=", ") 
-
-def Raspagem(navegador):
-    citacoes = []
+    quotes = []
+    pagina = 0
+    num = 0
     while True:
-        botoes = navegador.find_elements(By.CSS_SELECTOR, "li.next")
-        time.sleep(1)
-
-        quotes = navegador.find_elements(By.CSS_SELECTOR, "div.quote")
+        pagina += 1
+        botoes = navegador.find_elements(By.CSS_SELECTOR, "li.next a")
+        lista = navegador.find_elements(By.CSS_SELECTOR, "div.quote")
         
-        for quote in quotes:
-            citacao = Citacao(quote)
-            citacoes.append(citacao)
-            print(f"Citação de {citacao.autor} adicionada com sucesso")
+        for item in lista:
+            try:
+                quote = Quote(item)
+                quotes.append(quote)
+                num += 1
+                log.info(f"Citação {num} coletada")
 
+            except NoSuchElementException as e:
+                log.warning(f"Citação ignorada (Estrutura inesperada) {e}")
+                continue
+        log.info(f"Página {pagina} lida com sucesso\n")
         if(len(botoes) == 0):
             break
-        botoes[0].find_element(By.CSS_SELECTOR, "a").click()
-    return citacoes
+        
+        try:
+            botoes[0].click()
+            time.sleep(0.5)
+        except StaleElementReferenceException:
+            log.warning(f"Botão 'next' ficou stale na página {pagina}, tentando re-localizar")
+            botoes = navegador.find_elements(By.CSS_SELECTOR, "li.next a")
+            if botoes:
+                botoes[0].click()
+                time.sleep(0.5)
 
-def ExibirLista(lista):
-    num = 1
-    for item in lista:
-        print(f"{num}")
-        item.print()
-        print("\n")
-        num += 1
+    return quotes
 
-def ContarTags(lista):
-    Tags = []
-    for item in lista:
-        Tags.extend(item.tags)
-    contador = Counter(Tags)
-    print("Tags mais usadas:")
-    for tag, qtd in contador.most_common(10):
-        print(f"{tag}: {qtd}")
-
-def PesquisarTag(lista, tag):
-    num = 1
-    for item in lista:
-        if(tag in item.tags):
-            print(f"{num}")
-            item.print()
-            print("\n")
-        num += 1
-
+def EscreverCSV(lista):
+    num = 0
+    with open("quotes.csv", "w", encoding="utf-8", newline="") as arquivo:
+        escritor = csv.writer(arquivo)
+        escritor.writerow(["Texto", "Autor", "Tags", "Link"])
+        for item in lista:
+            escritor.writerow([item.texto, item.autor, item.tags, item.about])
+            num += 1
+            log.info(f"Citação {num}/{len(lista)} Adicionada")
+        log.info(f"CSV Finalizado")
