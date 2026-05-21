@@ -32,6 +32,7 @@ htmlcov/
 chromedriver.exe
 chromedriver
 
-# Artefaos
+# Artefatos
 *.csv
 *.txt
+*.gitignore
